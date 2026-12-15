@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a18">
+<title>Writing Lens</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1715;--panel:#14221f;--panel2:#192a26;--line:#29413a;--text:#e9f1ed;--muted:#9db0a8;--green:#63d49b;--green2:#a0e7bf;--orange:#f0a45e;--red:#ed7979;--shadow:0 18px 55px #0005}
+:root[data-theme="light"]{color-scheme:light;--bg:#f2f6f3;--panel:#fff;--panel2:#f5f8f6;--line:#d9e5dd;--text:#17251f;--muted:#60736a;--green:#168956;--green2:#dff5e8;--orange:#b9661d;--red:#bd4545;--shadow:0 16px 45px #163b2512}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1e47351f,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:28px 24px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#55cf91,#d2a15b);display:grid;place-items:center;color:#10251b;font-size:21px;font-weight:900;box-shadow:0 7px 22px #55cf912b}.brand-name{font-weight:800;font-size:19px;letter-spacing:-.5px}.brand-sub{font-size:12px;color:var(--muted);margin-top:-2px}.top-actions{display:flex;gap:9px}.ghost,.secondary{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 13px}.hero{margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--green);font-weight:800}.hero h1{font-size:clamp(30px,4vw,43px);letter-spacing:-1.7px;line-height:1.1;margin:9px 0 10px}.hero p{color:var(--muted);max-width:720px;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:18px 20px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{font-size:15px;margin:0}.subtle{font-size:12px;color:var(--muted)}.editor{padding:18px 20px 20px}.textarea-wrap{position:relative}textarea{width:100%;min-height:330px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);padding:16px;outline:none;line-height:1.7;font-size:14px}textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #63d49b1b}textarea::placeholder{color:var(--muted)}.counts{display:flex;justify-content:space-between;gap:12px;margin:10px 2px 16px;color:var(--muted);font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.primary{border:0;border-radius:11px;background:linear-gradient(110deg,#4ecb8b,#86d9a9);color:#092318;font-weight:800;padding:11px 18px;box-shadow:0 8px 22px #4ecb8b26}.primary:disabled{opacity:.45;cursor:not-allowed}.note{font-size:12px;color:var(--muted);margin-top:14px}.notice{margin-top:14px;padding:12px 14px;border:1px solid #d89b563d;background:#d89b5610;border-radius:12px;color:var(--muted);font-size:12px}.notice strong{color:var(--orange)}.right-stack{display:grid;gap:20px}.status-row{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px #f0a45e18}.dot.ready{background:var(--green);box-shadow:0 0 0 4px #63d49b18}.result-body{padding:20px}.empty{padding:24px 6px;text-align:center;color:var(--muted)}.empty-icon{width:54px;height:54px;border:1px solid var(--line);border-radius:17px;display:grid;place-items:center;margin:0 auto 13px;color:var(--green);font-size:24px;background:var(--panel2)}.score-line{display:flex;align-items:end;justify-content:space-between;gap:12px}.score{font-size:48px;line-height:1;font-weight:800;letter-spacing:-2px}.score-label{font-size:12px;color:var(--muted);text-align:right}.meter{height:9px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:17px 0 13px;border:1px solid var(--line)}.meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--orange));border-radius:99px;transition:width .5s}.verdict{font-size:17px;font-weight:800;margin:0 0 4px}.explain{font-size:13px;color:var(--muted);margin:0}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.mini{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.mini span{display:block;color:var(--muted);font-size:11px}.mini strong{display:block;font-size:17px;margin-top:3px}.section-title{font-size:13px;font-weight:800;margin:0 0 12px}.sentences{display:grid;gap:9px}.sentence{border:1px solid var(--line);background:var(--panel2);border-radius:11px;padding:12px 13px;font-size:13px;line-height:1.65}.sentence.high{border-left:3px solid var(--orange)}.sentence.low{border-left:3px solid var(--green)}.sentence .tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}.sentence p{margin:0}.foot{margin-top:24px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.setup{padding:16px 18px;background:var(--panel2);border:1px dashed var(--orange);border-radius:13px;font-size:12px;color:var(--muted);margin-top:14px}.setup code{color:var(--text);font-size:11px;overflow-wrap:anywhere}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.right-stack{grid-row:2}.hero{margin-bottom:20px}textarea{min-height:260px}}
+@media(max-width:520px){.wrap{padding:18px 13px 36px}.top{margin-bottom:25px}.hero h1{font-size:32px}.panel-head,.editor,.result-body{padding-left:15px;padding-right:15px}.top-actions .ghost{padding:8px 10px}.counts{font-size:11px}.score{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">W</div><div><div class="brand-name">Writing Lens</div><div class="brand-sub">A local-first writing analysis tool</div></div></div>
+    <div class="top-actions"><button class="ghost" id="themeBtn" type="button" aria-label="Toggle light and dark theme">☼ Theme</button></div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Writing analysis · Version 2</div>
+    <h1>Look beyond the words.</h1>
+    <p>Explore signals that may indicate AI involvement in a piece of writing. Results are indicators for review, not proof of who wrote it.</p>
+  </section>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head"><div><h2>Your text</h2><div class="subtle">Paste a passage to analyse</div></div><div class="status-row"><span class="dot" id="modelDot"></span><span id="modelStatus">Checking model…</span></div></div>
+      <div class="editor">
+        <textarea id="sourceText" spellcheck="true" placeholder="Paste text here…&#10;&#10;For more useful results, aim for at least 100 words."></textarea>
+        <div class="counts"><span id="wordCount">0 words</span><span id="charCount">0 characters</span></div>
+        <div class="actions">
+          <button class="primary" id="analyseBtn" type="button" disabled>Analyse writing&nbsp; →</button>
+          <button class="secondary" id="exampleBtn" type="button">Load example</button>
+          <button class="secondary" id="clearBtn" type="button">Clear</button>
+        </div>
+        <div class="note">Minimum 30 words · 100+ words recommended · English text</div>
+        <div class="notice"><strong>Privacy:</strong> Your text is analysed in your browser. Writing Lens does not upload or store the text. The model files are loaded from this website's own repository.</div>
+        <div class="setup hidden" id="setupBox"><strong>Model files are not installed in this copy.</strong><br>For GitHub Pages, add the four ProseGuard-ML files to <code>assets/</code> and <code>assets/weights/</code>. See <code>MODEL-SETUP.md</code> in the project. The analyser will not substitute a heuristic score.</div>
+      </div>
+    </section>
+
+    <div class="right-stack">
+      <section class="panel">
+        <div class="panel-head"><h2>Analysis</h2><span class="subtle" id="analysisMeta">Waiting for text</span></div>
+        <div class="result-body" id="resultBody">
+          <div class="empty"><div class="empty-icon">⌕</div><strong>Ready when you are</strong><div class="subtle" style="margin-top:5px">Your results will appear here after analysis.</div></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Sentence-level view</h2><span class="subtle" id="sentenceMeta">No analysis yet</span></div>
+        <div class="result-body"><div class="empty" id="sentenceEmpty">Sentence signals will appear here when the model returns them.</div><div class="sentences" id="sentenceList"></div></div>
+      </section>
+    </div>
+  </main>
+  <footer class="foot"><span>Writing Lens V2 · Browser-based analysis</span><span>Model: ProseGuard-ML · MIT licence · Not an authorship verification tool</span></footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const input = $("sourceText"), analyseBtn = $("analyseBtn");
+  let engine = null, modelReady = false;
+
+  function words(text){ return (text.match(/\b[\p{L}\p{N}’'-]+\b/gu)||[]).length; }
+  function updateCounts(){
+    const n=words(input.value);
+    $("wordCount").textContent=n.toLocaleString()+" words";
+    $("charCount").textContent=input.value.length.toLocaleString()+" characters";
+    analyseBtn.disabled=!modelReady || n<30;
+  }
+  input.addEventListener("input",updateCounts);
+
+  function setStatus(ok,msg){
+    $("modelDot").classList.toggle("ready",ok);
+    $("modelStatus").textContent=msg;
+    modelReady=ok; updateCounts();
+    $("setupBox").classList.toggle("hidden",ok);
+  }
+  function showError(message){
+    $("resultBody").innerHTML='<div class="empty"><div class="empty-icon">!</div><strong>Analysis unavailable</strong><div class="subtle" style="margin-top:7px"></div></div>';
+    $("resultBody").querySelector(".subtle").textContent=message;
+  }
+  function cleanPct(v){
+    if(typeof v==="string") v=parseFloat(v.replace("%",""));
+    if(!Number.isFinite(v)) return null;
+    return Math.max(0,Math.min(100,v>0&&v<=1?v*100:v));
+  }
+  function findPct(obj,keys){
+    for(const k of keys){if(obj && obj[k]!==undefined){const n=cleanPct(obj[k]);if(n!==null)return n;}}
+    return null;
+  }
+  function sentenceText(s){
+    if(typeof s==="string")return s;
+    return s?.text ?? s?.sentence ?? s?.content ?? s?.original ?? "";
+  }
+  function renderSentences(list){
+    const host=$("sentenceList"); host.innerHTML="";
+    const usable=Array.isArray(list)?list.filter(s=>sentenceText(s).trim()):[];
+    $("sentenceEmpty").classList.toggle("hidden",usable.length>0);
+    $("sentenceMeta").textContent=usable.length?usable.length+" segments":"No sentence detail returned";
+    usable.forEach((s,i)=>{
+      const score=findPct(s,["aiPct","ai_pct","aiScore","ai_score","score","probability","attribution"]);
+      const card=document.createElement("article");
+      card.className="sentence "+(score===null?"":score>=65?"high":score<=35?"low":"");
+      const tag=document.createElement("div");tag.className="tag";
+      tag.textContent=score===null?("Segment "+(i+1)):("Model signal · "+Math.round(score)+"%");
+      const p=document.createElement("p");p.textContent=sentenceText(s);
+      card.append(tag,p);host.append(card);
+    });
+  }
+  function renderReport(report, count){
+    const score=findPct(report,["aiPct","ai_pct","aiScore","ai_score"]);
+    const mix=findPct(report,["mleAlphaPct","mle_alpha_pct","mixturePct","mixture_pct"]);
+    const verdict=String(report.verdict||"").replace(/[_-]/g," ");
+    const result=$("resultBody"); result.innerHTML="";
+    const top=document.createElement("div");top.className="score-line";
+    const left=document.createElement("div");
+    const num=document.createElement("div");num.className="score";num.textContent=score===null?"—":Math.round(score)+"%";
+    const caption=document.createElement("div");caption.className="subtle";caption.textContent="AI-associated model signal";
+    left.append(num,caption);
+    const right=document.createElement("div");right.className="score-label";right.textContent=verdict?verdict:"Model score";
+    top.append(left,right);result.append(top);
+    const meter=document.createElement("div");meter.className="meter";
+    const fill=document.createElement("div");fill.className="meter-fill";fill.style.width=(score??0)+"%";meter.append(fill);result.append(meter);
+    const desc=document.createElement("p");desc.className="explain";
+    desc.textContent=score===null?"The model returned a report, but its overall score field was not recognised.":score>=70?"The model found a relatively strong AI-associated signal. This is not proof of AI authorship.":score<=30?"The model found a relatively weak AI-associated signal. This does not rule out AI assistance.":"The model result is mixed. Treat it as inconclusive rather than a firm classification.";
+    result.append(desc);
+    const grid=document.createElement("div");grid.className="mini-grid";
+    const items=[["Text length",count.toLocaleString()+" words"],["Estimated mixture",mix===null?"Not supplied":Math.round(mix)+"%"]];
+    items.forEach(([a,b])=>{const box=document.createElement("div");box.className="mini";const l=document.createElement("span");l.textContent=a;const v=document.createElement("strong");v.textContent=b;box.append(l,v);grid.append(box);});
+    result.append(grid);
+    $("analysisMeta").textContent="Analysis complete";
+    renderSentences(report.sentences||report.sentenceAttributions||report.sentence_attributions||[]);
+  }
+
+  async function loadModel(){
+    try{
+      const loader=document.createElement("script");
+      loader.src="./assets/wasm-loader.js";
+      loader.async=true;
+      loader.onerror=()=>{setStatus(false,"Model files missing");};
+      loader.onload=async()=>{
+        try{
+          if(!window.ProseGuardWasm || typeof window.ProseGuardWasm.initWasmEngine!=="function") throw new Error("The model loader did not expose its expected browser interface.");
+          await window.ProseGuardWasm.initWasmEngine();
+          engine=window.ProseGuardWasm;
+          setStatus(true,"Model ready");
+        }catch(e){setStatus(false,"Model could not initialise");console.error(e);}
+      };
+      document.head.appendChild(loader);
+    }catch(e){setStatus(false,"Model unavailable");console.error(e);}
+  }
+
+  analyseBtn.addEventListener("click",()=>{
+    const text=input.value.trim(), n=words(text);
+    if(n<30){showError("Please enter at least 30 words.");return;}
+    if(!engine){showError("The local model is not available. Check the model assets in this GitHub repository.");return;}
+    analyseBtn.disabled=true; analyseBtn.textContent="Analysing…";
+    try{
+      const report=engine.analyzeArticle(text,{genreCode:0,sensitivityCode:1});
+      renderReport(report,n);
+    }catch(e){console.error(e);showError("The model encountered an error while analysing this text.");}
+    finally{analyseBtn.textContent="Analyse writing  →";updateCounts();}
+  });
+
+  $("clearBtn").addEventListener("click",()=>{
+    input.value="";$("analysisMeta").textContent="Waiting for text";
+    $("resultBody").innerHTML='<div class="empty"><div class="empty-icon">⌕</div><strong>Ready when you are</strong><div class="subtle" style="margin-top:5px">Your results will appear here after analysis.</div></div>';
+    $("sentenceList").innerHTML="";$("sentenceEmpty").classList.remove("hidden");$("sentenceMeta").textContent="No analysis yet";updateCounts();input.focus();
+  });
+  $("exampleBtn").addEventListener("click",()=>{
+    input.value="The City is continuing its program to improve tree canopy across streets and public spaces. Trees provide shade, help reduce urban heat and contribute to a more comfortable environment for residents. Council considers a range of factors when selecting planting locations, including available space, underground services, overhead powerlines, pedestrian access and the needs of nearby properties. Where a suitable location is identified, the selected tree species is assessed for its expected mature size and its ability to thrive in local conditions. This approach helps ensure that new trees can establish successfully and provide long-term benefits to the community.";
+    updateCounts();
+  });
+
+  $("themeBtn").addEventListener("click",()=>{
+    const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem("writing-lens-theme",next);}catch(_){}
+  });
+  try{const saved=localStorage.getItem("writing-lens-theme");if(saved)document.documentElement.dataset.theme=saved;}catch(_){}
+  updateCounts();loadModel();
+})();
+</script>
+</body>
+</html>

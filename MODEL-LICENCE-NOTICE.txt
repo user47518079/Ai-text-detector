@@ -1,0 +1,7 @@
+ProseGuard-ML attribution
+
+Writing Lens V2 is designed to integrate the ProseGuard-ML browser engine by ElderRyan.
+The upstream model card identifies the project licence as MIT:
+https://huggingface.co/ElderRyan/proseguard
+
+The model binaries are not included in this package. If you add them, include the upstream MIT licence and preserve its copyright and permission notice as required by that licence. Review the upstream model card and licence before organisational deployment.
