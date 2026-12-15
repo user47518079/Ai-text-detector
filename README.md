@@ -56,3 +56,7 @@ https://huggingface.co/ElderRyan/proseguard
 ## Privacy
 
 The page analyses text in the browser. It does not send the pasted text to a server or save it. The only persistent browser setting is the light/dark theme preference.
+
+## Version 2.1 interface update
+
+The latest `index.html` restores the softer Version 1 visual style, adds a downloadable standalone HTML report, and displays transparent sentence-level surface cues. These cues are explanatory observations only; they are not the classifier's internal feature attribution and must not be interpreted as the reason the model produced a particular score. No model binaries or setup paths have changed.
