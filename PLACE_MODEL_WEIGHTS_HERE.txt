@@ -1,1 +1,0 @@
-Add ml_tables.bin and gbdt_forest.bin here. See ../MODEL-SETUP.md.
